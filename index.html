@@ -204,6 +204,31 @@
         color: var(--text-soft);
         font-size: 0.92rem;
       }
+
+      .analytics-banner {
+        position: fixed;
+        z-index: 20;
+        right: 20px;
+        bottom: 20px;
+        width: min(460px, calc(100vw - 32px));
+        padding: 18px;
+        border: 1px solid #cbd5e1;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 12px 38px rgba(15, 23, 42, 0.2);
+        color: #334155;
+      }
+
+      .analytics-banner[hidden] { display: none; }
+      .analytics-banner p { margin: 0 0 12px; line-height: 1.5; font-size: 0.9rem; }
+      .analytics-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .analytics-actions button, .analytics-settings {
+        border: 1px solid #cbd5e1; border-radius: 999px; padding: 8px 12px;
+        background: #f8fafc; color: #0f172a; font: inherit; font-size: 0.82rem; cursor: pointer;
+      }
+      .analytics-actions .analytics-accept { background: #0f172a; color: #fff; border-color: #0f172a; }
+      .analytics-settings { position: fixed; z-index: 19; right: 20px; bottom: 14px; box-shadow: 0 4px 15px rgba(15,23,42,.12); }
+      @media (max-width: 540px) { .analytics-banner { right: 12px; bottom: 12px; } .analytics-settings { right: 12px; bottom: 10px; } }
     </style>
   </head>
   <body>
@@ -287,7 +312,14 @@
         </section>
       </section>
     </main>
-  </body>
+    <aside class="analytics-banner" id="analytics-banner" role="dialog" aria-label="Analytics preferences" hidden>
+      <p id="analytics-message">We use Google Analytics to understand visits and improve this site. Analytics loads only if you accept. You can change your choice later in Privacy settings.</p>
+      <div class="analytics-actions">
+        <button class="analytics-accept" type="button" data-analytics-choice="accepted">Accept analytics</button>
+        <button type="button" data-analytics-choice="rejected">Reject</button>
+      </div>
+    </aside>
+    <button class="analytics-settings" id="analytics-settings" type="button">Privacy settings</button>
   <script>
     (function () {
       const supportedLangs = ["en", "lt"];
@@ -332,4 +364,6 @@
       });
     })();
   </script>
+  <script src="/analytics-consent.js"></script>
+  </body>
 </html>
